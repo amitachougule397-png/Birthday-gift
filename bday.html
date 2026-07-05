@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Days To Go, Vincii! 🎉</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff5f9e,#ff9a44,#8e44ff,#00c9ff);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:92%;
+max-width:420px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(16px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 30px rgba(255,255,255,.3);
+z-index:2;
+}
+
+h1{
+font-family:Pacifico,cursive;
+font-size:36px;
+color:white;
+margin-bottom:15px;
+text-shadow:0 0 15px gold;
+}
+
+#msg{
+color:white;
+font-size:18px;
+line-height:1.8;
+min-height:220px;
+}
+
+button{
+margin-top:20px;
+padding:14px 30px;
+border:none;
+border-radius:40px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+background:white;
+color:#ff2d75;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ffe66d;
+}
+
+.float{
+position:absolute;
+font-size:28px;
+animation:up linear infinite;
+}
+
+@keyframes up{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div style="font-size:65px;">🎂💖</div>
+
+<h1>Hey Vinciii!! 😁</h1>
+
+<p id="msg"></p>
+
+<button onclick="party()">🎉 Tap Me Baby 🎉</button>
+
+</div>
+
+<script>
+
+const text=`🎉 Oye Vinciii!!
+
+Guess what...? 👀
+
+YOUR BIRTHDAY IS IN JUST 2 DAYS!! 🥳🎂
+
+So I couldn't wait until the big day...
+
+✨ Advance Happy Birthday to you, Baby! 💖
+
+I hope your birthday is filled with laughter, happiness, cake, gifts, and beautiful memories.
+
+May you always keep smiling, achieve everything you dream of, and never lose your amazing heart. ❤️
+
+Enjoy every moment... because your special day is almost here! 😁🎁
+
+See you on your birthday! 🎂💖`;
+
+let i=0;
+
+function typing(){
+if(i<text.length){
+document.getElementById("msg").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,30);
+}
+}
+typing();
+
+function party(){
+
+confetti({
+particleCount:300,
+spread:180,
+origin:{y:0.6}
+});
+
+setTimeout(()=>{
+confetti({
+particleCount:250,
+spread:360,
+origin:{x:0.2,y:0.5}
+});
+},300);
+
+setTimeout(()=>{
+confetti({
+particleCount:250,
+spread:360,
+origin:{x:0.8,y:0.5}
+});
+},600);
+
+alert("😁 Advance Happy Birthday Baby!! 🎂💖");
+}
+
+setInterval(()=>{
+
+const e=document.createElement("div");
+
+e.className="float";
+
+e.innerHTML=["💖","🎈","🎉","✨","💕"][Math.floor(Math.random()*5)];
+
+e.style.left=Math.random()*100+"vw";
+
+e.style.animationDuration=(5+Math.random()*4)+"s";
+
+document.body.appendChild(e);
+
+setTimeout(()=>e.remove(),9000);
+
+},400);
+
+window.onload=party;
+
+</script>
+
+</body>
+</html>
